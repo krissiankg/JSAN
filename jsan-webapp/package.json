@@ -12,7 +12,8 @@
     "import:wordpress-users": "node scripts/import-wordpress-users.mjs",
     "import:legacy-abstracts": "node scripts/import-legacy-abstracts.mjs",
     "seed:messages": "node scripts/seed-demo-messages.mjs",
-    "seed:evaluations": "node scripts/seed-evaluations-demo.mjs"
+    "seed:evaluations": "node scripts/seed-evaluations-demo.mjs",
+    "auth:emails-fr": "node scripts/set-auth-email-templates-fr.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.0",

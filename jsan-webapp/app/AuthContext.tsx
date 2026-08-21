@@ -13,6 +13,11 @@ import {
   registerRoleToDbRole,
 } from '@/lib/roles';
 import { notifyReviewerApplicationReceived } from '@/lib/notifications';
+import {
+  clearRememberedEmail,
+  setRememberedEmail,
+  setRememberMePreference,
+} from '@/lib/auth-remember';
 
 export type UserRole = AppUserRole | null;
 
@@ -36,7 +41,7 @@ interface AuthContextType {
   isStudentVerified: boolean;
   isMemberVerified: boolean;
   isEvaluatorApproved: boolean;
-  signIn: (email: string, password: string) => Promise<{ error?: string }>;
+  signIn: (email: string, password: string, options?: { rememberMe?: boolean }) => Promise<{ error?: string }>;
   signUp: (data: SignUpData) => Promise<{ error?: string; needsEmailConfirmation?: boolean }>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
@@ -146,7 +151,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     return () => subscription.unsubscribe();
   }, [supabase, refreshProfile]);
 
-  const signIn = async (email: string, password: string) => {
+  const signIn = async (email: string, password: string, options?: { rememberMe?: boolean }) => {
+    const rememberMe = options?.rememberMe ?? true;
+    setRememberMePreference(rememberMe);
+    if (rememberMe) setRememberedEmail(email);
+    else clearRememberedEmail();
+
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) return { error: error.message };
     await refreshProfile();

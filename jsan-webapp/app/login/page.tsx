@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '../AuthContext';
 import { getDashboardHomePath, mapDbRoleToAppRole, type DbUserRole } from '@/lib/roles';
 import { useRegistrationsOpen } from '@/hooks/use-registrations-open';
+import { getRememberedEmail, getRememberMePreference } from '@/lib/auth-remember';
 
 export default function LoginPage() {
   const { signIn, refreshProfile } = useAuth();
@@ -15,6 +16,8 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [alert, setAlert] = useState<{ type: 'success' | 'error', message: string } | null>(null);
+  const [email, setEmail] = useState('');
+  const [rememberMe, setRememberMe] = useState(true);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -26,6 +29,10 @@ export default function LoginPage() {
     if (params.get('error') === 'auth_callback_failed') {
       setAlert({ type: 'error', message: 'La confirmation du compte a échoué. Réessayez de vous connecter.' });
     }
+
+    setRememberMe(getRememberMePreference());
+    const savedEmail = getRememberedEmail();
+    if (savedEmail) setEmail(savedEmail);
   }, []);
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -34,10 +41,10 @@ export default function LoginPage() {
     setAlert(null);
 
     const formData = new FormData(e.currentTarget);
-    const email = formData.get(`${role}-email`) as string;
+    const emailValue = (formData.get(`${role}-email`) as string)?.trim() || email.trim();
     const password = formData.get(`${role}-password`) as string;
 
-    const { error } = await signIn(email, password);
+    const { error } = await signIn(emailValue, password, { rememberMe });
 
     if (error) {
       setIsLoading(false);
@@ -186,7 +193,9 @@ export default function LoginPage() {
                       className="form-input" 
                       placeholder={role === 'pair' ? 'pair@institution.org' : 'nom@exemple.com'} 
                       autoComplete="email" 
-                      required 
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
                     />
                   </div>
                 </div>
@@ -218,7 +227,12 @@ export default function LoginPage() {
 
                 <div className="form-options">
                   <label className="remember-me">
-                    <input type="checkbox" id={`${role}-remember`} />
+                    <input
+                      type="checkbox"
+                      id={`${role}-remember`}
+                      checked={rememberMe}
+                      onChange={(e) => setRememberMe(e.target.checked)}
+                    />
                     Se souvenir de moi
                   </label>
                   <Link href="/forgot-password" className="forgot-link">Mot de passe oublié ?</Link>
