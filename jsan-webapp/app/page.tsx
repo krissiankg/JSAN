@@ -452,7 +452,7 @@ export default function Home() {
               <p>◆ Les participants sont responsables de la réservation de leur hébergement, selon leurs préférences et leur budget.</p>
               <p>◆ Les organisateurs ont sélectionné une liste d'hôtels situés à proximité du lieu de la conférence, certains proposant des <strong>tarifs préférentiels</strong> aux participants.</p>
               <p>◆ Consultez la liste des hôtels disponibles et leurs coordonnées ici :<br />
-              <Link href="#" className="hotel-link">📁 Accéder à la liste des hôtels</Link></p>
+              <Link href="#contact" className="hotel-link">📁 Demander la liste des hôtels (contact)</Link></p>
               <p className="warning-text">⚠ Pour toute assistance ou information complémentaire, n'hésitez pas à contacter l'équipe des JSAN 2025.</p>
             </div>
           </div>
@@ -495,9 +495,15 @@ export default function Home() {
         </div>
       </div>
       <div style={{"textAlign":"center","marginTop":"40px"}} className="reveal">
-        <Link href="#" className="btn btn-primary" id="btn-download-programme">
+        <a
+          href="/media/media_library/programme-jsan-2025.pdf"
+          className="btn btn-primary"
+          id="btn-download-programme"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <span style={{"marginRight":"8px"}}>📥</span> Télécharger le programme
-        </Link>
+        </a>
       </div>
     </div>
   </section>

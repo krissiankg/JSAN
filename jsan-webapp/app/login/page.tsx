@@ -221,7 +221,7 @@ export default function LoginPage() {
                     <input type="checkbox" id={`${role}-remember`} />
                     Se souvenir de moi
                   </label>
-                  <Link href="#" className="forgot-link">Mot de passe oublié ?</Link>
+                  <Link href="/forgot-password" className="forgot-link">Mot de passe oublié ?</Link>
                 </div>
 
                 <button type="submit" className={`login-btn ${isLoading ? 'loading' : ''}`} disabled={isLoading}>

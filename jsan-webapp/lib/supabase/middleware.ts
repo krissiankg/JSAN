@@ -12,6 +12,9 @@ const MAINTENANCE_EXEMPT_PREFIXES = [
   '/maintenance',
   '/inscriptions-fermees',
   '/blog',
+  '/auth',
+  '/forgot-password',
+  '/reset-password',
   '/_next',
   '/media/',
   '/favicon.ico',
@@ -95,6 +98,7 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // Laisser /forgot-password et /reset-password accessibles même avec une session recovery
   if (user && isAuthPage) {
     const url = request.nextUrl.clone();
     url.pathname = '/dashboard';
