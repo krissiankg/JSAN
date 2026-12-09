@@ -8,7 +8,7 @@ Les JSAN constituent un rendez-vous scientifique majeur autour de l'alimentation
 
 ![Aperçu du site JSAN 2025](docs/apercu.jpg)
 
-### Ce que j'ai construit
+## Ce que j'ai construit
 
 - Conçu, développé et administré la plateforme de la 1re édition des JSAN (juin 2025, Palais des Congrès de Cotonou).
 - Couvert tout le parcours d'un congrès scientifique : soumission des résumés, évaluation par les pairs, billetterie Kkiapay, programme et attestations.
