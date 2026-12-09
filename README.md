@@ -6,6 +6,14 @@ Plateforme web officielle des **JSAN**, organisées par la **Société de Nutrit
 
 Les JSAN constituent un rendez-vous scientifique majeur autour de l'alimentation et de la nutrition en Afrique : soumissions de résumés et d'articles, comité de lecture, billetterie, programme, attestations et communication avec les participants.
 
+![Aperçu du site JSAN 2025](docs/apercu.jpg)
+
+### Ce que j'ai construit
+
+- Conçu, développé et administré la plateforme de la 1re édition des JSAN (juin 2025, Palais des Congrès de Cotonou).
+- Couvert tout le parcours d'un congrès scientifique : soumission des résumés, évaluation par les pairs, billetterie Kkiapay, programme et attestations.
+- Assuré le support technique des participants et l'adaptation de la plateforme au format hybride.
+
 ---
 
 ## À propos du projet
