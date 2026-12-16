@@ -1,7 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-import DOMPurify from 'isomorphic-dompurify';
-
 export type BlogPostStatus = 'draft' | 'published' | 'archived';
 
 export interface BlogPost {
@@ -217,19 +215,6 @@ export function stripBlogHtml(content: string): string {
     .replace(/&quot;/g, '"')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
-}
-
-export function renderBlogContentHtml(content: string): string {
-  if (!content.trim()) return '';
-  const html = looksLikeBlogHtml(content) ? content : plainTextToBlogHtml(content);
-  return DOMPurify.sanitize(html, {
-    ALLOWED_TAGS: [
-      'p', 'br', 'strong', 'b', 'em', 'i', 'u', 's', 'h2', 'h3',
-      'ul', 'ol', 'li', 'a', 'img', 'span', 'blockquote', 'div',
-    ],
-    ALLOWED_ATTR: ['href', 'src', 'alt', 'title', 'target', 'rel', 'style', 'class'],
-    ALLOW_DATA_ATTR: false,
-  });
 }
 
 function escapeHtml(value: string): string {
