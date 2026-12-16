@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-/** null = chargement ; fail-open (true) si l’API échoue. */
+/** null = chargement ; fermé (false) si l’API échoue : on n’affiche « ouvert » que si la base le confirme. */
 export function useTicketsSalesOpen(): boolean | null {
   const [open, setOpen] = useState<boolean | null>(null);
 
@@ -10,12 +10,12 @@ export function useTicketsSalesOpen(): boolean | null {
     let cancelled = false;
 
     fetch('/api/tickets-sales/status', { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : { open: true }))
+      .then((res) => (res.ok ? res.json() : { open: false }))
       .then((data: { open?: boolean }) => {
-        if (!cancelled) setOpen(data.open !== false);
+        if (!cancelled) setOpen(data.open === true);
       })
       .catch(() => {
-        if (!cancelled) setOpen(true);
+        if (!cancelled) setOpen(false);
       });
 
     return () => {
@@ -34,15 +34,15 @@ export function useTicketsSalesStatus(): { open: boolean | null; message: string
     let cancelled = false;
 
     fetch('/api/tickets-sales/status', { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : { open: true, message: '' }))
+      .then((res) => (res.ok ? res.json() : { open: false, message: '' }))
       .then((data: { open?: boolean; message?: string }) => {
         if (cancelled) return;
-        setOpen(data.open !== false);
+        setOpen(data.open === true);
         setMessage((data.message ?? '').trim());
       })
       .catch(() => {
         if (!cancelled) {
-          setOpen(true);
+          setOpen(false);
           setMessage('');
         }
       });

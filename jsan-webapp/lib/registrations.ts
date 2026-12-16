@@ -31,7 +31,7 @@ export async function fetchRegistrationsStatusFromApi(): Promise<RegistrationsSt
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) {
-    return { open: true, message: DEFAULT_REGISTRATIONS_CLOSED_MESSAGE };
+    return { open: false, message: DEFAULT_REGISTRATIONS_CLOSED_MESSAGE };
   }
 
   try {
@@ -47,21 +47,21 @@ export async function fetchRegistrationsStatusFromApi(): Promise<RegistrationsSt
     });
 
     if (!res.ok) {
-      return { open: true, message: DEFAULT_REGISTRATIONS_CLOSED_MESSAGE };
+      return { open: false, message: DEFAULT_REGISTRATIONS_CLOSED_MESSAGE };
     }
 
     const rows = (await res.json()) as Array<{ open: boolean; message: string }>;
     const row = rows[0];
     if (!row) {
-      return { open: true, message: DEFAULT_REGISTRATIONS_CLOSED_MESSAGE };
+      return { open: false, message: DEFAULT_REGISTRATIONS_CLOSED_MESSAGE };
     }
 
     return {
-      open: Boolean(row.open),
+      open: row.open === true,
       message: row.message?.trim() || DEFAULT_REGISTRATIONS_CLOSED_MESSAGE,
     };
   } catch {
-    return { open: true, message: DEFAULT_REGISTRATIONS_CLOSED_MESSAGE };
+    return { open: false, message: DEFAULT_REGISTRATIONS_CLOSED_MESSAGE };
   }
 }
 

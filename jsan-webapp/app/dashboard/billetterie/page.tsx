@@ -152,6 +152,14 @@ function BilletteriePageInner() {
   }, [loadTickets]);
 
   const handleBuy = async (ticket: TicketCatalogItem) => {
+    if (ticketsSalesOpen === null) {
+      setCustomAlert({
+        show: true,
+        message: 'Vérification de la billetterie en cours… Réessayez dans un instant.',
+      });
+      return;
+    }
+
     if (ticketsSalesOpen === false) {
       setCustomAlert({
         show: true,
@@ -353,7 +361,7 @@ function BilletteriePageInner() {
             {catalog.map((ticket) => {
               const salesClosed = ticketsSalesOpen === false;
               const stockBlocked = ticket.purchaseAvailable === false;
-              const buyDisabled = salesClosed || stockBlocked;
+              const buyDisabled = salesClosed || stockBlocked || ticketsSalesOpen === null;
               const highlighted = highlightedTicketId === ticket.id;
               return (
               <div

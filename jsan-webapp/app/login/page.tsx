@@ -250,7 +250,7 @@ export default function LoginPage() {
                 </button>
               </form>
 
-              {registrationsOpen !== false && (
+              {registrationsOpen === true && (
                 <>
                   <div className="form-divider"><span>ou</span></div>
                   <p className="register-prompt">
