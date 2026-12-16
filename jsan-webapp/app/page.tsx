@@ -29,6 +29,14 @@ export default function Home() {
   const [tickets, setTickets] = useState<TicketCatalogItem[]>(TICKET_CATALOG);
 
   const handleBuyKkiapay = (ticket: TicketCatalogItem) => {
+    if (ticketsSalesOpen === null) {
+      setCustomAlert({
+        show: true,
+        message: 'Vérification de la billetterie en cours… Réessayez dans un instant.',
+      });
+      return;
+    }
+
     // Ventes fermées : inscription compte possible, pas de paiement
     if (ticketsSalesOpen === false) {
       if (!isLoggedIn) {
@@ -198,7 +206,7 @@ export default function Home() {
             <Link href="/dashboard" className="btn btn-primary">Tableau de bord</Link>
           ) : (
             <>
-              {registrationsOpen !== false && (
+              {registrationsOpen === true && (
                 <Link href="/register?role=participant" className="btn btn-outline">Inscription</Link>
               )}
               <Link href="/login" className="btn btn-primary">Se connecter</Link>
@@ -211,7 +219,7 @@ export default function Home() {
           <Link href="/dashboard" className="btn btn-primary btn-sm">Tableau de bord</Link>
         ) : (
           <>
-            {registrationsOpen !== false && (
+            {registrationsOpen === true && (
               <Link href="/register?role=participant" className="btn btn-outline btn-sm">Inscription</Link>
             )}
             <Link href="/login" className="btn btn-primary btn-sm">Se connecter</Link>
