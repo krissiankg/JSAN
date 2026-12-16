@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { fetchBlogPostBySlug, formatBlogDate, renderBlogContentHtml } from '@/lib/blog';
+import { fetchBlogPostBySlug, formatBlogDate } from '@/lib/blog';
+import { renderBlogContentHtml } from '@/lib/blog-render';
 import { createClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
